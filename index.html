@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Bienvenid@ a Madrid! — Donoso Cortés 37</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F3EFE9;
+      --paper-sheet: #FAF8F5;
+      --ink-primary: #2B2825;
+      --ink-secondary: #5E5850;
+      --ink-muted: #867F75;
+      --hairline: #E3DDD3;
+      --hairline-soft: #ECE7DF;
+
+      /* Escandinavo suave y neutro */
+      --postit-01: #F5F1EA;
+      --postit-01-border: #DFD7C8;
+      --postit-02: #ECEEF0;
+      --postit-02-border: #D2D8DE;
+      --postit-03: #EEF1EC;
+      --postit-03-border: #D4DDD0;
+      --postit-04: #F3ECE7;
+      --postit-04-border: #DECFC4;
+      --postit-05: #EFECE6;
+      --postit-05-border: #D9D2C5;
+      --postit-06: #F2EFE9;
+      --postit-06-border: #DCD4C6;
+
+      --accent-dark: #34302C;
+      --accent-soft: #EAE4DA;
+      --shadow-card: 0 1px 2px rgba(43, 40, 37, 0.03), 0 8px 24px rgba(43, 40, 37, 0.045);
+      --shadow-sheet: 0 12px 40px rgba(43, 40, 37, 0.06);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 56px;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(43, 40, 37, 0.045) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 1120px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: rgba(250, 248, 245, 0.92);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-tool:hover {
+      background: #FFFFFF;
+      border-color: #CFC7BA;
+      color: var(--ink-primary);
+    }
+
+    .btn-tool svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--paper-sheet);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sheet);
+      padding: 44px 48px 42px;
+    }
+
+    /* Encabezado superior sin etiquetas grises */
+    .doc-header {
+      padding-bottom: 26px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .doc-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .doc-intro {
+      margin: 0;
+      max-width: 82ch;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .doc-intro p {
+      margin: 0 0 10px;
+    }
+
+    .doc-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Estructura de 4 filas: 1 ancho completo, 2-3, 4-5, 6 ancho completo */
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .row-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .postit {
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .postit:hover {
+      box-shadow: 0 2px 6px rgba(43, 40, 37, 0.04), 0 12px 28px rgba(43, 40, 37, 0.06);
+    }
+
+    .postit-01 { background-color: var(--postit-01); border-color: var(--postit-01-border); }
+    .postit-02 { background-color: var(--postit-02); border-color: var(--postit-02-border); }
+    .postit-03 { background-color: var(--postit-03); border-color: var(--postit-03-border); }
+    .postit-04 { background-color: var(--postit-04); border-color: var(--postit-04-border); }
+    .postit-05 { background-color: var(--postit-05); border-color: var(--postit-05-border); }
+    .postit-06 { background-color: var(--postit-06); border-color: var(--postit-06-border); }
+
+    .postit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+    }
+
+    .postit-head.collapsible {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .postit-head.collapsible:hover {
+      background-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .postit-head-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .postit-num {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .postit-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(43, 40, 37, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .postit-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .postit-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .toggle-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(43, 40, 37, 0.08);
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .postit-head.collapsible:hover .toggle-indicator {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-primary);
+    }
+
+    .toggle-indicator svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .postit.is-open .toggle-indicator svg {
+      transform: rotate(180deg);
+    }
+
+    /* Plegable suave con CSS grid-template-rows */
+    .collapsible-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .postit.is-open .collapsible-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .collapsible-inner {
+      overflow: hidden;
+    }
+
+    .postit-body {
+      padding: 0 22px 22px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .postit.collapsible-card .postit-body {
+      padding-top: 14px;
+      border-top: 1px solid rgba(43, 40, 37, 0.07);
+    }
+
+    /* Bloque de dirección (Recuadro 01) */
+    .address-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(43, 40, 37, 0.08);
+      border-radius: 11px;
+      padding: 14px 18px;
+    }
+
+    .address-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-primary);
+    }
+
+    .address-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      appearance: none;
+      border: 1px solid rgba(43, 40, 37, 0.14);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--accent-soft);
+      border-color: rgba(43, 40, 37, 0.24);
+    }
+
+    .btn-action.primary {
+      background: var(--accent-dark);
+      color: #FAF8F5;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-action.primary:hover {
+      background: #1F1C19;
+      border-color: #1F1C19;
+    }
+
+    .btn-action svg {
+      width: 13.5px;
+      height: 13.5px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Jerarquía interna: subtítulos, listas y llamadas clave */
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-heading {
+      margin: 0 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(43, 40, 37, 0.08);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-heading svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .lead-copy {
+      margin: 0 0 10px;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list {
+      margin: 0 0 10px;
+      padding-left: 18px;
+    }
+
+    .clean-list:last-child {
+      margin-bottom: 0;
+    }
+
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-list {
+      margin: 5px 0 6px;
+      padding-left: 18px;
+      list-style-type: circle;
+    }
+
+    .sub-list li {
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(43, 40, 37, 0.07);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .wifi-card {
+      margin-top: 6px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(43, 40, 37, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wifi-meta {
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .checkout-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(43, 40, 37, 0.07);
+    }
+
+    .checkout-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .checkout-item p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .checkout-item p.checkout-alert {
+      margin-top: 8px;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* Cierre inferior sin etiquetas grises */
+    .doc-footer {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline-soft);
+      max-width: 82ch;
+    }
+
+    .doc-footer p {
+      margin: 0 0 10px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .doc-signoff {
+      margin-top: 12px !important;
+      margin-bottom: 0 !important;
+      font-family: var(--font-serif);
+      font-size: 21px !important;
+      font-weight: 600;
+      color: var(--ink-primary) !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent-dark);
+      color: #FAF8F5;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .sheet {
+        padding: 28px 22px 30px;
+      }
+
+      .row-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 12mm;
+      }
+
+      body {
+        padding: 0;
+        background: #FFFFFF;
+      }
+
+      .toolbar,
+      .toast {
+        display: none !important;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .collapsible-panel {
+        grid-template-rows: 1fr !important;
+      }
+
+      .postit {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="region" aria-label="Controles de la hoja">
+    <button type="button" class="btn-tool" id="toggleAllBtn">
+      <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+      <span>Abrir 02–06</span>
+    </button>
+    <button type="button" class="btn-tool" onclick="window.print()">
+      <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Imprimir / PDF</span>
+    </button>
+  </div>
+
+  <main class="sheet">
+    <!-- Encabezado superior -->
+    <header class="doc-header">
+      <h1 class="doc-title">¡Bienvenid@ a Madrid!</h1>
+      <div class="doc-intro">
+        <p>Esperamos que disfrutes al máximo de tu estancia en el barrio de <strong>Chamberí</strong> y que te sientas como en casa.</p>
+        <p>Hemos preparado esta guía con información esencial, normas de convivencia y recomendaciones prácticas para tu día a día.</p>
+      </div>
+    </header>
+
+    <div class="rows-stack">
+      <!-- Fila 1: Recuadro 01 (ancho completo) -->
+      <section class="postit postit-01" aria-labelledby="title-01">
+        <div class="postit-head">
+          <div class="postit-head-left">
+            <span class="postit-num">01</span>
+            <span class="postit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <h2 class="postit-title" id="title-01">Dirección</h2>
+          </div>
+        </div>
+        <div class="postit-body">
+          <div class="address-box">
+            <p class="address-text" id="fullAddress"><strong>Dirección:</strong> Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.</p>
+            <div class="address-actions">
+              <button type="button" class="btn-action" id="copyAddressBtn">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar dirección</span>
+              </button>
+              <a class="btn-action primary" href="https://www.google.com/maps?q=Calle+de+Donoso+Cortes+37+28015+Madrid" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>Ver en Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fila 2: Recuadros 02 y 03 (plegables) -->
+      <div class="row-pair">
+        <!-- Recuadro 02 -->
+        <section class="postit postit-02 collapsible-card" data-collapsible aria-labelledby="title-02">
+          <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-02">
+            <div class="postit-head-left">
+              <span class="postit-num">02</span>
+              <span class="postit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/><path d="M8 21l2-3"/><path d="M16 21l-2-3"/></svg>
+              </span>
+              <h2 class="postit-title" id="title-02">Transporte</h2>
+            </div>
+            <span class="toggle-indicator">
+              <span class="toggle-label">Abrir</span>
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+          <div class="collapsible-panel" id="panel-02">
+            <div class="collapsible-inner">
+              <div class="postit-body">
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                    <span>Cómo llegar desde el Aeropuerto Adolfo Suárez Madrid-Barajas</span>
+                  </h3>
+                  <p class="lead-copy">Rutas más prácticas con maletas:</p>
+
+                  <ul class="clean-list">
+                    <li>
+                      <strong>En Metro (aprox. 35–40 min):</strong>
+                      <ul class="sub-list">
+                        <li>Toma la <strong>Línea 8</strong> en el aeropuerto hasta la estación de <strong>Nuevos Ministerios</strong> (final de la línea).</li>
+                        <li>Haz transbordo a la <strong>Línea 6 (circular)</strong> (dirección Cuatro Caminos / Moncloa) y viaja <strong>5 paradas</strong> hasta <strong>Argüelles</strong>.</li>
+                        <li>Sal hacia la calle y camina unos <strong>7–9 minutos</strong> por las calles Princesa, Alberto Aguilera y Gaztambide hasta llegar a <strong>Calle de Donoso Cortés, 37</strong>.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Bus Exprés Aeropuerto (aprox. 55–65 min):</strong>
+                      <ul class="sub-list">
+                        <li>Línea activa las <strong>24 horas</strong> con tarifa fija de <strong>5 €</strong>. Para en O’Donnell, Cibeles y Atocha (de noche solo hasta Cibeles).</li>
+                        <li>Toma el autobús en la zona de llegadas del aeropuerto, en la terminal en la que te encuentres.</li>
+                        <li>Baja en la parada de <strong>Cibeles</strong> y toma el <strong>bus 2</strong> hacia Reina Victoria. Baja en <strong>Vallehermoso - Donoso Cortés</strong> y camina menos de <strong>2 minutos</strong> hasta el número 37.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>En Taxi / VTC (aprox. 20–30 min):</strong>
+                      <ul class="sub-list">
+                        <li>La tarifa oficial de taxi desde el aeropuerto a cualquier punto del interior de la <strong>M-30</strong> (incluida la calle Donoso Cortés) tiene un precio cerrado fijo de <strong>33 €</strong>.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15V9l4 4 4-4v6"/></svg>
+                    <span>Estaciones de Metro cercanas a Donoso Cortes 37 (5-10 min a pie)</span>
+                  </h3>
+                  <ul class="clean-list">
+                    <li><strong>Islas Filipinas (Línea 7):</strong> una de las más próximas (unos <strong>5 minutos</strong> andando hacia el norte por Vallehermoso o Gaztambide).</li>
+                    <li><strong>Quevedo (Línea 2):</strong> a unos <strong>6–7 minutos</strong> caminando hacia el este por Arapiles / Fuencarral.</li>
+                    <li><strong>San Bernardo (Líneas 2 y 4):</strong> a unos <strong>7–8 minutos</strong> andando hacia el sur por Alberto Aguilera / San Bernardo.</li>
+                    <li><strong>Canal (Líneas 2 y 7):</strong> a unos <strong>7–8 minutos</strong> andando hacia el noreste (ideal para enlazar con la Línea 7).</li>
+                    <li><strong>Argüelles (Líneas 3, 4 y 6):</strong> a unos <strong>8–10 minutos</strong> andando hacia el oeste, muy práctica por su conexión directa con la Línea 6 circular y la Línea 3.</li>
+                  </ul>
+                  <div class="note-box">
+                    <strong>Nota:</strong> Para moverte por el centro o ir hacia Sol/Moncloa, <strong>San Bernardo</strong> o <strong>Argüelles</strong> suelen ser las más cómodas; para conectar con el norte o la zona de Avenida de América, <strong>Islas Filipinas</strong> o <strong>Canal</strong> te quedan a un paso.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recuadro 03 -->
+        <section class="postit postit-03 collapsible-card" data-collapsible aria-labelledby="title-03">
+          <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-03">
+            <div class="postit-head-left">
+              <span class="postit-num">03</span>
+              <span class="postit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+              </span>
+              <h2 class="postit-title" id="title-03">El Departamento / Piso</h2>
+            </div>
+            <span class="toggle-indicator">
+              <span class="toggle-label">Abrir</span>
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+          <div class="collapsible-panel" id="panel-03">
+            <div class="collapsible-inner">
+              <div class="postit-body">
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    <span>Entrar al edificio y al piso</span>
+                  </h3>
+                  <ul class="clean-list">
+                    <li><strong>Al edificio:</strong> con llave.</li>
+                    <li><strong>Al piso:</strong> con llave y desactivar alarma.</li>
+                  </ul>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Alarma del departamento</span>
+                  </h3>
+                  <ul class="clean-list">
+                    <li><strong>Desactivar alarma:</strong> acerca el token circular tipo <em>«flor/estrella»</em> de tu llavero al dispositivo situado a la izquierda al entrar, justo en la zona de los iconos de escudos; tienes <strong>1 min</strong> y escucharás un mensaje de desactivación.</li>
+                    <li><strong>Activar alarma (modo total, al salir):</strong> toca el icono de <strong>«escudo color gris con una palomita»</strong> y escucharás un mensaje de activación.</li>
+                    <li><strong>Alarma parcial (estando dentro):</strong> toca el icono de <strong>«escudo mitad gris y mitad blanco»</strong>. Desactiva el sensor de movimiento para que puedas estar dentro con tranquilidad; solo sonaría si se abre la puerta principal o alguna ventana.</li>
+                  </ul>
+                  <div class="note-box">
+                    No te preocupes: si tienes problemas, contacta con nosotros y lo solucionaremos remotamente. <strong>¡Instálate y comienza a disfrutar!</strong>
+                  </div>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                    <span>WiFi</span>
+                  </h3>
+                  <div class="wifi-card">
+                    <div class="wifi-meta">
+                      <strong>Wi-Fi de Alta Velocidad (1 Gbps)</strong><br />
+                      Red (SSID): <strong>Chamberi_Donoso37_5G</strong><br />
+                      Contraseña: <strong>MadridChamberi2026!</strong>
+                    </div>
+                    <button type="button" class="btn-action" id="copyWifiBtn">
+                      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>Copiar clave</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                    <span>Climatización</span>
+                  </h3>
+                  <ul class="clean-list">
+                    <li><strong>Aire acondicionado</strong> (frío/calor): funciona con el mando de pared.</li>
+                    <li><strong>Calefacción:</strong> funciona con horarios fijos de <strong>9:00 a 23:00</strong>. Para abrir, gira las perillas de cada radiador hasta el número deseado, del <strong>1 al 5</strong> (<strong>5</strong> es lo más caliente). Las de los baños no tienen numeración; se abren girando la perilla a la derecha (mientras más abierta, más calor).</li>
+                  </ul>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <span>Carga eléctrica</span>
+                  </h3>
+                  <p class="lead-copy">Es común que, si conectas o usas varios electrodomésticos de alto consumo al mismo tiempo, salte el braker / interruptor. Si ocurre, acude a la caja general de fusibles, baja y sube el interruptor que haya saltado para restablecer la electricidad.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Fila 3: Recuadros 04 y 05 (plegables) -->
+      <div class="row-pair">
+        <!-- Recuadro 04 -->
+        <section class="postit postit-04 collapsible-card" data-collapsible aria-labelledby="title-04">
+          <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-04">
+            <div class="postit-head-left">
+              <span class="postit-num">04</span>
+              <span class="postit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <h2 class="postit-title" id="title-04">Normas de la casa y convivencia</h2>
+            </div>
+            <span class="toggle-indicator">
+              <span class="toggle-label">Abrir</span>
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+          <div class="collapsible-panel" id="panel-04">
+            <div class="collapsible-inner">
+              <div class="postit-body">
+                <p class="lead-copy">Este edificio es una comunidad residencial tranquila. Agradecemos tu colaboración cumpliendo las siguientes normas:</p>
+                <ul class="clean-list">
+                  <li><strong>Horario de descanso y silencio (22:00 h – 08:00 h):</strong> por normativa municipal de Madrid y respeto a los vecinos, evita música alta, fiestas o reuniones ruidosas.</li>
+                  <li><strong>Espacio 100 % libre de humo:</strong> está prohibido fumar o vapear en el interior del departamento, ventanas y zonas comunes del edificio.</li>
+                  <li><strong>Cuidado de instalaciones y mobiliario:</strong> por favor, cuida el equipamiento de la vivienda. Si detectas cualquier avería o desperfecto, infórmanos cuanto antes para solucionarlo.</li>
+                  <li><strong>Ahorro energético y seguridad:</strong> apaga el aire acondicionado, la calefacción y las luces cuando no los necesites y comprueba que la puerta quede bien cerrada.</li>
+                  <li>
+                    <strong>Reciclaje y gestión de basuras:</strong> bajo el fregadero encontrarás <strong>2 cubos separados</strong> (alimentos y resto de basura), además de separarse también <strong>Vidrio</strong> y <strong>Cartón</strong>. Deja las bolsas cerradas afuera en el pasillo entre las <strong>19:00 y las 20:00</strong> de <strong>domingo a viernes</strong> para que el portero las recoja y deposite en su sitio. El <strong>Vidrio</strong> y el <strong>Cartón</strong> los lleva cada quien a su contenedor.
+                    <div class="note-box">
+                      <strong>Contenedores callejeros:</strong> a la derecha a media cuadra sobre <strong>Galileo</strong> o más arriba a 30 metros sobre <strong>Donoso Cortés</strong>.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recuadro 05 -->
+        <section class="postit postit-05 collapsible-card" data-collapsible aria-labelledby="title-05">
+          <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-05">
+            <div class="postit-head-left">
+              <span class="postit-num">05</span>
+              <span class="postit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <h2 class="postit-title" id="title-05">Contactos importantes</h2>
+            </div>
+            <span class="toggle-indicator">
+              <span class="toggle-label">Abrir</span>
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+          <div class="collapsible-panel" id="panel-05">
+            <div class="collapsible-inner">
+              <div class="postit-body">
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Atención al Inquilino</span>
+                  </h3>
+                  <ul class="clean-list">
+                    <li><strong>Contacto:</strong> Lourdes Loyola</li>
+                    <li><strong>WhatsApp:</strong> <a href="https://wa.me/34638326878" target="_blank" rel="noopener noreferrer">+34 638 326 878</a></li>
+                    <li><strong>Correo electrónico:</strong> <a href="mailto:loyolalourdes@gmail.com">loyolalourdes@gmail.com</a> o <a href="mailto:taboadagm@gmail.com">taboadagm@gmail.com</a></li>
+                  </ul>
+                </div>
+
+                <div class="section-block">
+                  <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Emergencias</span>
+                  </h3>
+                  <div class="note-box">
+                    <strong>Emergencias generales (número de emergencias de la Unión Europea):</strong> <strong>112</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Fila 4: Recuadro 06 (ancho completo y plegable) -->
+      <section class="postit postit-06 collapsible-card" data-collapsible aria-labelledby="title-06">
+        <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-06">
+          <div class="postit-head-left">
+            <span class="postit-num">06</span>
+            <span class="postit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </span>
+            <h2 class="postit-title" id="title-06">Instrucciones para la Salida (Check-out)</h2>
+          </div>
+          <span class="toggle-indicator">
+            <span class="toggle-label">Abrir</span>
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="collapsible-panel" id="panel-06">
+          <div class="collapsible-inner">
+            <div class="postit-body">
+              <p class="lead-copy">El día de finalización de tu estancia, te solicitamos seguir estos pasos antes de entregar la vivienda:</p>
+              <div class="checkout-grid">
+                <div class="checkout-item">
+                  <strong>Hora límite de salida</strong>
+                  <p>Antes de las <strong>11:00 h</strong> (salvo acuerdo previo por escrito).</p>
+                </div>
+                <div class="checkout-item">
+                  <strong>Revisión de luces y suministros</strong>
+                  <p>Comprobar que todas las luces, electrodomésticos, <strong>aire acondicionado</strong> y la <strong>calefacción</strong> queden apagados. Cerrar bien todas las ventanas y persianas exteriores.</p>
+                </div>
+                <div class="checkout-item">
+                  <strong>Orden y vajilla</strong>
+                  <p>Dejar el refrigerador y la alacena sin alimentos, así como la cocina recogida y los platos/utensilios limpios o en ciclo de lavavajillas. No dejar artículos personales en los baños. Desalojar todas las basuras del apartamento.</p>
+                </div>
+                <div class="checkout-item">
+                  <strong>Entrega de llaves y aviso</strong>
+                  <p>Dejar los juegos de llaves sobre la mesa del comedor y cerrar la puerta principal con cerradura según las indicaciones pactadas.</p>
+                  <p class="checkout-alert">Avisándonos por mensaje una vez hayas salido.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Cierre inferior -->
+    <footer class="doc-footer">
+      <p>¡Te deseamos una estancia inolvidable en Madrid!</p>
+      <p>No dudes en contactarnos ante cualquier duda que pueda surgir; estamos aquí para hacer tu estancia en Madrid lo más cómoda posible.</p>
+      <p class="doc-signoff">Atentamente</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function setCardState(card, open) {
+        card.classList.toggle('is-open', open);
+        const head = card.querySelector('.postit-head.collapsible');
+        const label = card.querySelector('.toggle-label');
+        if (head) head.setAttribute('aria-expanded', String(open));
+        if (label) label.textContent = open ? 'Cerrar' : 'Abrir';
+      }
+
+      const collapsibleCards = Array.from(document.querySelectorAll('[data-collapsible]'));
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const toggleAllLabel = toggleAllBtn.querySelector('span');
+      const toggleAllIcon = toggleAllBtn.querySelector('svg');
+
+      function syncToggleAllButton() {
+        const allOpen = collapsibleCards.length > 0 && collapsibleCards.every(c => c.classList.contains('is-open'));
+        toggleAllLabel.textContent = allOpen ? 'Plegar 02–06' : 'Abrir 02–06';
+        toggleAllIcon.style.transform = allOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      collapsibleCards.forEach(card => {
+        const head = card.querySelector('.postit-head.collapsible');
+        if (!head) return;
+
+        const toggle = () => {
+          const nextState = !card.classList.contains('is-open');
+          setCardState(card, nextState);
+          syncToggleAllButton();
+        };
+
+        head.addEventListener('click', toggle);
+        head.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const anyClosed = collapsibleCards.some(c => !c.classList.contains('is-open'));
+        collapsibleCards.forEach(card => setCardState(card, anyClosed));
+        syncToggleAllButton();
+      });
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (_) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('copyAddressBtn').addEventListener('click', () => {
+        copyText('Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.', 'Dirección copiada');
+      });
+
+      document.getElementById('copyWifiBtn').addEventListener('click', () => {
+        copyText('MadridChamberi2026!', 'Contraseña Wi-Fi copiada');
+      });
+    })();
+  </script>
+</body>
+</html>
