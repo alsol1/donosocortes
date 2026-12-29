@@ -153,7 +153,7 @@
       margin-bottom: 0;
     }
 
-    /* Estructura de 4 filas */
+    /* Estructura de filas */
     .rows-stack {
       display: flex;
       flex-direction: column;
@@ -530,13 +530,8 @@
       line-height: 1.65;
     }
 
-    .doc-signoff {
-      margin-top: 12px !important;
-      margin-bottom: 0 !important;
-      font-family: var(--font-serif);
-      font-size: 21px !important;
-      font-weight: 600;
-      color: var(--ink-primary) !important;
+    .doc-footer p:last-child {
+      margin-bottom: 0;
     }
 
     .toast {
@@ -1015,24 +1010,31 @@
               <div class="section-block">
                 <h3 class="sub-heading">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>Recomendaciones prácticas</span>
+                  <span>Recomendaciones</span>
                 </h3>
                 <ul class="clean-list">
-                  <li><strong>Reservas:</strong> Te recomendamos hacer reservación antes de ir a algún lugar, ya que muchos locales y restaurantes de la zona son pequeños y se llenan pronto.</li>
-                  <li><strong>Horarios de comida en España:</strong> Los horarios habituales suelen ser más tardíos que en otros países: el desayuno suele tomarse entre las <strong>8:30 y las 11:00 h</strong>, la comida principal entre las <strong>14:00 y las 15:30 h</strong>, la merienda alrededor de las <strong>17:30–19:00 h</strong> y la cena normalmente a partir de las <strong>20:30 o 21:00 h</strong> (con muchos restaurantes abiertos hasta las 23:00 h o más).</li>
+                  <li><strong>Reservas:</strong> Te recomendamos hacer reservación antes de ir a cualquier lugar, ya que se llenan pronto.</li>
+                  <li>
+                    <strong>Horarios de comida en España:</strong> Los horarios habituales suelen ser más tardíos que en otros países.
+                    <ul class="sub-list">
+                      <li><strong>Desayuno:</strong> entre las <strong>8:30 y las 11:00 h</strong>.</li>
+                      <li><strong>Comida principal:</strong> entre las <strong>14:00 y las 15:30 h</strong>.</li>
+                      <li><strong>Cena:</strong> a partir de las <strong>20:30 o 21:00 h</strong> (con muchos restaurantes abiertos hasta las <strong>23:00 h</strong> o más).</li>
+                    </ul>
+                  </li>
                 </ul>
               </div>
 
               <div class="section-block">
                 <h3 class="sub-heading">
                   <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                  <span>Supermercados y servicios cercanos a pie</span>
+                  <span>Supermercados</span>
                 </h3>
                 <ul class="clean-list">
-                  <li><strong>Carrefour Express:</strong> Cea Bermúdez, 53.</li>
-                  <li><strong>Mercadona:</strong> Vallehermoso, 38.</li>
-                  <li><strong>BM Supermercados:</strong> Donoso Cortés, 80.</li>
-                  <li><strong>Lavandería:</strong> Wet-Eco Lavado en Donoso Cortés, 31.</li>
+                  <li><strong>BM Supermercados (Donoso Cortés, 80)</strong> — <a href="https://www.google.com/maps?q=BM+Supermercados+Donoso+Cortes+80+Madrid" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a></li>
+                  <li><strong>Mercadona (C. de Joaquín María López, 7, Chamberí, 28015 Madrid)</strong> — <a href="https://www.google.com/maps?q=Mercadona+C.+de+Joaquin+Maria+Lopez+7+28015+Madrid" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a></li>
+                  <li><strong>Carrefour Express (Cea Bermúdez, 53)</strong> — <a href="https://www.google.com/maps?q=Carrefour+Express+Cea+Bermudez+53+Madrid" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a></li>
+                  <li><strong>Mercado de Vallehermoso (Vallehermoso, 36)</strong> — <a href="https://www.google.com/maps?q=Mercado+de+Vallehermoso+36+Madrid" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a> (puestos frescos y gastronomía local)</li>
                 </ul>
               </div>
             </div>
@@ -1045,7 +1047,6 @@
     <footer class="doc-footer">
       <p>No dudes en contactarnos ante cualquier duda que tengas.</p>
       <p><strong>¡Te deseamos una increíble estancia en Madrid!</strong></p>
-      <p class="doc-signoff">Atentamente</p>
     </footer>
   </main>
 
