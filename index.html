@@ -6,8 +6,9 @@
   <title>¡Bienvenid@ a Madrid! — Donoso Cortés 37</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Variables cromáticas y tipográficas de estética escandinava neutra */
     :root {
       --bg-canvas: #F3EFE9;
       --paper-sheet: #FAF8F5;
@@ -17,7 +18,7 @@
       --hairline: #E3DDD3;
       --hairline-soft: #ECE7DF;
 
-      /* Escandinavo suave y neutro */
+      /* Tonos neutros suaves para cada recuadro */
       --postit-01: #F5F1EA;
       --postit-01-border: #DFD7C8;
       --postit-02: #ECEEF0;
@@ -26,10 +27,12 @@
       --postit-03-border: #D4DDD0;
       --postit-04: #F3ECE7;
       --postit-04-border: #DECFC4;
-      --postit-05: #EFECE6;
-      --postit-05-border: #D9D2C5;
-      --postit-06: #F2EFE9;
-      --postit-06-border: #DCD4C6;
+      --postit-05: #F7F3E3;
+      --postit-05-border: #E5DCB8;
+      --postit-06: #F6EFE8;
+      --postit-06-border: #E0D0C1;
+      --postit-07: #ECECE7;
+      --postit-07-border: #D4D4CB;
 
       --accent-dark: #34302C;
       --accent-soft: #EAE4DA;
@@ -60,6 +63,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Barra superior de control */
     .toolbar {
       max-width: 1120px;
       margin: 0 auto 14px;
@@ -78,7 +82,7 @@
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 500;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -102,8 +106,10 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
+      transition: transform 0.22s ease;
     }
 
+    /* Hoja horizontal principal */
     .sheet {
       max-width: 1120px;
       margin: 0 auto;
@@ -114,7 +120,7 @@
       padding: 44px 48px 42px;
     }
 
-    /* Encabezado superior sin etiquetas grises */
+    /* Encabezado superior */
     .doc-header {
       padding-bottom: 26px;
       margin-bottom: 28px;
@@ -147,7 +153,7 @@
       margin-bottom: 0;
     }
 
-    /* Estructura de 4 filas: 1 ancho completo, 2-3, 4-5, 6 ancho completo */
+    /* Estructura de 4 filas */
     .rows-stack {
       display: flex;
       flex-direction: column;
@@ -179,6 +185,7 @@
     .postit-04 { background-color: var(--postit-04); border-color: var(--postit-04-border); }
     .postit-05 { background-color: var(--postit-05); border-color: var(--postit-05-border); }
     .postit-06 { background-color: var(--postit-06); border-color: var(--postit-06-border); }
+    .postit-07 { background-color: var(--postit-07); border-color: var(--postit-07-border); }
 
     .postit-head {
       display: flex;
@@ -280,7 +287,7 @@
       transform: rotate(180deg);
     }
 
-    /* Plegable suave con CSS grid-template-rows */
+    /* Transición plegable mediante grid-template-rows */
     .collapsible-panel {
       display: grid;
       grid-template-rows: 0fr;
@@ -307,7 +314,7 @@
       border-top: 1px solid rgba(43, 40, 37, 0.07);
     }
 
-    /* Bloque de dirección (Recuadro 01) */
+    /* Recuadro 01: Dirección */
     .address-box {
       display: flex;
       align-items: center;
@@ -348,7 +355,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .btn-action:hover {
@@ -377,7 +384,7 @@
       stroke-linejoin: round;
     }
 
-    /* Jerarquía interna: subtítulos, listas y llamadas clave */
+    /* Jerarquía interna de secciones */
     .section-block {
       margin-bottom: 18px;
     }
@@ -418,6 +425,10 @@
       color: var(--ink-secondary);
     }
 
+    .lead-copy:last-child {
+      margin-bottom: 0;
+    }
+
     .clean-list {
       margin: 0 0 10px;
       padding-left: 18px;
@@ -433,6 +444,12 @@
 
     .clean-list li:last-child {
       margin-bottom: 0;
+    }
+
+    .clean-list a {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .sub-list {
@@ -486,10 +503,6 @@
       border: 1px solid rgba(43, 40, 37, 0.07);
     }
 
-    .checkout-item.full-span {
-      grid-column: 1 / -1;
-    }
-
     .checkout-item p {
       margin: 4px 0 0;
       font-size: 13.5px;
@@ -502,7 +515,7 @@
       font-weight: 700;
     }
 
-    /* Cierre inferior sin etiquetas grises */
+    /* Cierre inferior */
     .doc-footer {
       margin-top: 30px;
       padding-top: 24px;
@@ -601,7 +614,7 @@
   <div class="toolbar" role="region" aria-label="Controles de la hoja">
     <button type="button" class="btn-tool" id="toggleAllBtn">
       <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
-      <span>Abrir 02–06</span>
+      <span>Abrir 01–07</span>
     </button>
     <button type="button" class="btn-tool" onclick="window.print()">
       <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -620,29 +633,65 @@
     </header>
 
     <div class="rows-stack">
-      <!-- Fila 1: Recuadro 01 (ancho completo) -->
-      <section class="postit postit-01" aria-labelledby="title-01">
-        <div class="postit-head">
+      <!-- Fila 1: Recuadro 01 (ancho completo y plegable) -->
+      <section class="postit postit-01 collapsible-card" data-collapsible aria-labelledby="title-01">
+        <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-01">
           <div class="postit-head-left">
             <span class="postit-num">01</span>
             <span class="postit-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <h2 class="postit-title" id="title-01">Dirección</h2>
+            <h2 class="postit-title" id="title-01">Ubicación y Contactos</h2>
           </div>
+          <span class="toggle-indicator">
+            <span class="toggle-label">Abrir</span>
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
         </div>
-        <div class="postit-body">
-          <div class="address-box">
-            <p class="address-text" id="fullAddress"><strong>Dirección:</strong> Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.</p>
-            <div class="address-actions">
-              <button type="button" class="btn-action" id="copyAddressBtn">
-                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copiar dirección</span>
-              </button>
-              <a class="btn-action primary" href="https://www.google.com/maps?q=Calle+de+Donoso+Cortes+37+28015+Madrid" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                <span>Ver en Google Maps</span>
-              </a>
+        <div class="collapsible-panel" id="panel-01">
+          <div class="collapsible-inner">
+            <div class="postit-body">
+              <div class="section-block">
+                <div class="address-box">
+                  <p class="address-text" id="fullAddress">Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.</p>
+                  <div class="address-actions">
+                    <button type="button" class="btn-action" id="copyAddressBtn">
+                      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>Copiar dirección</span>
+                    </button>
+                    <a class="btn-action primary" href="https://www.google.com/maps?q=Calle+de+Donoso+Cortes+37+28015+Madrid" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      <span>Ver en Google Maps</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h3 class="sub-heading">
+                  <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Atención al Inquilino</span>
+                </h3>
+                <ul class="clean-list">
+                  <li><strong>Contacto:</strong> Lourdes Loyola</li>
+                  <li><strong>WhatsApp:</strong> <a href="https://wa.me/34638326878" target="_blank" rel="noopener noreferrer">+34 638 326 878</a></li>
+                  <li><strong>Correo electrónico:</strong> <a href="mailto:loyolalourdes@gmail.com">loyolalourdes@gmail.com</a> o <a href="mailto:taboadagm@gmail.com">taboadagm@gmail.com</a></li>
+                </ul>
+              </div>
+
+              <div class="section-block">
+                <h3 class="sub-heading">
+                  <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span>Emergencias</span>
+                </h3>
+                <div class="note-box" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                  <span><strong>Emergencias generales (España y Unión Europea, coordina policía, bomberos y servicios médicos):</strong></span>
+                  <a href="tel:112" class="btn-action primary" aria-label="Llamar al 112">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>112</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -650,7 +699,7 @@
 
       <!-- Fila 2: Recuadros 02 y 03 (plegables) -->
       <div class="row-pair">
-        <!-- Recuadro 02 -->
+        <!-- Recuadro 02: Transporte -->
         <section class="postit postit-02 collapsible-card" data-collapsible aria-labelledby="title-02">
           <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-02">
             <div class="postit-head-left">
@@ -674,7 +723,6 @@
                     <span>Cómo llegar desde el Aeropuerto Adolfo Suárez Madrid-Barajas</span>
                   </h3>
                   <p class="lead-copy">Rutas más prácticas con maletas:</p>
-
                   <ul class="clean-list">
                     <li>
                       <strong>En Metro (aprox. 35–40 min):</strong>
@@ -704,17 +752,23 @@
                 <div class="section-block">
                   <h3 class="sub-heading">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15V9l4 4 4-4v6"/></svg>
-                    <span>Estaciones de Metro cercanas a Donoso Cortes 37 (5-10 min a pie)</span>
+                    <span>Estaciones de Metro cercanas a Donoso Cortes 37</span>
                   </h3>
                   <ul class="clean-list">
-                    <li><strong>Islas Filipinas (Línea 7):</strong> una de las más próximas (unos <strong>5 minutos</strong> andando hacia el norte por Vallehermoso o Gaztambide).</li>
-                    <li><strong>Quevedo (Línea 2):</strong> a unos <strong>6–7 minutos</strong> caminando hacia el este por Arapiles / Fuencarral.</li>
-                    <li><strong>San Bernardo (Líneas 2 y 4):</strong> a unos <strong>7–8 minutos</strong> andando hacia el sur por Alberto Aguilera / San Bernardo.</li>
-                    <li><strong>Canal (Líneas 2 y 7):</strong> a unos <strong>7–8 minutos</strong> andando hacia el noreste (ideal para enlazar con la Línea 7).</li>
-                    <li><strong>Argüelles (Líneas 3, 4 y 6):</strong> a unos <strong>8–10 minutos</strong> andando hacia el oeste, muy práctica por su conexión directa con la Línea 6 circular y la Línea 3.</li>
+                    <li><strong>Islas Filipinas (Línea 7):</strong> ~4–5 minutos (~350 m). Es la más cercana de todas, subiendo hacia el norte por la calle de Gaztambide o Vallehermoso.</li>
+                    <li><strong>Moncloa (Líneas 3 y 6):</strong> ~6–8 minutos (~500 m). Muy cerca hacia el oeste por Fernando el Católico / Princesa; es el intercambiador más completo y cómodo con maletas.</li>
+                    <li><strong>Argüelles (Líneas 3, 4 y 6):</strong> ~7–9 minutos (~600 m). Hacia el suroeste por Gaztambide / Alberto Aguilera.</li>
+                    <li><strong>Quevedo (Línea 2):</strong> ~7–9 minutos (~600 m). Hacia el este por Arapiles / Fuencarral.</li>
+                    <li><strong>San Bernardo (Líneas 2 y 4):</strong> ~8–10 minutos (~700 m). Hacia el sureste por Alberto Aguilera / San Bernardo.</li>
+                    <li><strong>Canal (Líneas 2 y 7):</strong> ~9–11 minutos (~750–800 m). Hacia el noreste por Cea Bermúdez; queda un poco más retirada que el resto, pero útil si necesitas enlazar la Línea 2 con la 7.</li>
                   </ul>
                   <div class="note-box">
-                    <strong>Nota:</strong> Para moverte por el centro o ir hacia Sol/Callao/Ópera, <strong>San Bernardo</strong> o <strong>Quevedo</strong> (Línea 2) y <strong>Moncloa</strong> o <strong>Argüelles</strong> (Línea 3) suelen ser las más cómodas; para conectar directo con Avenida de América, <strong>Islas Filipinas</strong> o <strong>Canal</strong> (Línea 7) te quedan a un paso.
+                    <strong>Resumen rápido para tu día a día:</strong>
+                    <ul class="clean-list" style="margin-top: 6px;">
+                      <li><strong>La más cercana:</strong> Islas Filipinas (Línea 7).</li>
+                      <li><strong>La mejor conectada / más práctica con maletas:</strong> Moncloa (Líneas 3 y 6).</li>
+                      <li><strong>Para ir directo al centro (Sol / Ópera / Retiro):</strong> Quevedo o San Bernardo (Línea 2), o Moncloa / Argüelles (Línea 3 directa a Sol).</li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -722,7 +776,7 @@
           </div>
         </section>
 
-        <!-- Recuadro 03 -->
+        <!-- Recuadro 03: El Departamento / Piso -->
         <section class="postit postit-03 collapsible-card" data-collapsible aria-labelledby="title-03">
           <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-03">
             <div class="postit-head-left">
@@ -774,8 +828,8 @@
                   <div class="wifi-card">
                     <div class="wifi-meta">
                       <strong>Wi-Fi de Alta Velocidad (1 Gbps)</strong><br />
-                      Red (SSID): <strong>Chamberi_Donoso37_5G</strong><br />
-                      Contraseña: <strong>MadridChamberi2026!</strong>
+                      Red (SSID): <strong>Livebox6-B7D7</strong><br />
+                      Contraseña: <strong>Rn9SQkzN56dh</strong>
                     </div>
                     <button type="button" class="btn-action" id="copyWifiBtn">
                       <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -810,7 +864,7 @@
 
       <!-- Fila 3: Recuadros 04 y 05 (plegables) -->
       <div class="row-pair">
-        <!-- Recuadro 04 -->
+        <!-- Recuadro 04: Normas de la casa y convivencia -->
         <section class="postit postit-04 collapsible-card" data-collapsible aria-labelledby="title-04">
           <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-04">
             <div class="postit-head-left">
@@ -833,7 +887,7 @@
                   <li><strong>Horario de descanso y silencio (22:00 h – 08:00 h):</strong> por normativa municipal de Madrid y respeto a los vecinos, evita música alta, fiestas o reuniones ruidosas.</li>
                   <li><strong>Espacio 100 % libre de humo:</strong> está prohibido fumar o vapear en el interior del departamento, ventanas y zonas comunes del edificio.</li>
                   <li><strong>Cuidado de instalaciones y mobiliario:</strong> por favor, cuida el equipamiento de la vivienda. Si detectas cualquier avería o desperfecto, infórmanos cuanto antes para solucionarlo.</li>
-                  <li><strong>Ahorro energético y seguridad:</strong> apaga el aire acondicionado, la calefacción y las luces cuando no los necesites y comprueba que la puerta quede bien cerrada.</li>
+                  <li><strong>Ahorro energético y seguridad</strong>: apaga el aire acondicionado, la calefacción y las luces cuando no los necesites y comprueba que la puerta quede bien cerrada.</li>
                   <li>
                     <strong>Reciclaje y gestión de basuras:</strong> bajo el fregadero encontrarás <strong>2 cubos separados</strong> (alimentos y resto de basura), además de separarse también <strong>Vidrio</strong> y <strong>Cartón</strong>. Deja las bolsas cerradas afuera en el pasillo entre las <strong>19:00 y las 20:00</strong> de <strong>domingo a viernes</strong> para que el portero las recoja y deposite en su sitio. El <strong>Vidrio</strong> y el <strong>Cartón</strong> los lleva cada quien a su contenedor.
                     <div class="note-box">
@@ -846,15 +900,15 @@
           </div>
         </section>
 
-        <!-- Recuadro 05 -->
+        <!-- Recuadro 05: Salud -->
         <section class="postit postit-05 collapsible-card" data-collapsible aria-labelledby="title-05">
           <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-05">
             <div class="postit-head-left">
               <span class="postit-num">05</span>
               <span class="postit-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
               </span>
-              <h2 class="postit-title" id="title-05">Contactos importantes</h2>
+              <h2 class="postit-title" id="title-05">Salud</h2>
             </div>
             <span class="toggle-indicator">
               <span class="toggle-label">Abrir</span>
@@ -865,24 +919,28 @@
             <div class="collapsible-inner">
               <div class="postit-body">
                 <div class="section-block">
-                  <h3 class="sub-heading">
-                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <span>Atención al Inquilino</span>
-                  </h3>
                   <ul class="clean-list">
-                    <li><strong>Contacto:</strong> Lourdes Loyola</li>
-                    <li><strong>WhatsApp:</strong> <a href="https://wa.me/34638326878" target="_blank" rel="noopener noreferrer">+34 638 326 878</a></li>
-                    <li><strong>Correo electrónico:</strong> <a href="mailto:loyolalourdes@gmail.com">loyolalourdes@gmail.com</a> o <a href="mailto:taboadagm@gmail.com">taboadagm@gmail.com</a></li>
+                    <li><strong>Medicamentos y farmacias:</strong> La mayoría de los medicamentos se venden bajo receta médica en farmacia; para síntomas leves o productos básicos de botiquín, el personal farmacéutico puede orientarte sobre opciones de venta libre.</li>
+                    <li><strong>Seguro médico:</strong> Es muy recomendable contar con seguro médico de turista o de estudiante vigente durante toda tu estancia para cubrir consultas, urgencias o imprevistos.</li>
                   </ul>
                 </div>
 
                 <div class="section-block">
                   <h3 class="sub-heading">
-                    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <span>Emergencias</span>
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                    <span>Centro Médico de Referencia (Cita Previa) — Centro Médico CeaSalud</span>
                   </h3>
+                  <p class="lead-copy">Funciona muy bien para extranjeros en España porque ofrece atención médica privada sin necesidad de tener un seguro de salud ni estar dado de alta en la Seguridad Social.</p>
+                  <ul class="clean-list">
+                    <li><strong>Ubicación:</strong> Calle de Cea Bermúdez, 61, 28003 Madrid (Chamberí).</li>
+                    <li><strong>Cita previa y web:</strong> <a href="https://ceasalud.com/" target="_blank" rel="noopener noreferrer">ceasalud.com</a> (agenda online en su web; también ofrecen consulta presencial, telefónica o videoconsulta).</li>
+                    <li><strong>Teléfono:</strong> <a href="tel:+34913993025">91 399 30 25</a>.</li>
+                    <li><strong>WhatsApp:</strong> <a href="https://wa.me/34608778684" target="_blank" rel="noopener noreferrer">608 778 684</a> (citas / asistente virtual 24 h) y <a href="https://wa.me/34639765713" target="_blank" rel="noopener noreferrer">639 76 57 13</a> (psicología, fisioterapia, analítica y láser, según su web).</li>
+                    <li><strong>Correo electrónico:</strong> <a href="mailto:info@ceasalud.com">info@ceasalud.com</a>.</li>
+                    <li><strong>Horario habitual:</strong> Lunes a viernes, de 8:30 a 14:30 h y de 15:30 a 20:30 h (domingos cerrado).</li>
+                  </ul>
                   <div class="note-box">
-                    <strong>Emergencias generales (número de emergencias de la Unión Europea):</strong> <strong>112</strong>
+                    (Nota: Conviene confirmar directamente por teléfono o WhatsApp la cobertura de tu aseguradora concreta y si hay cambios puntuales de horario o gestión de citas antes de acudir).
                   </div>
                 </div>
               </div>
@@ -917,17 +975,65 @@
                 </div>
                 <div class="checkout-item">
                   <strong>Revisión de luces y suministros</strong>
-                  <p>Comprobar que todas las luces, electrodomésticos, <strong>aire acondicionado</strong> y la <strong>calefacción</strong> queden apagados. Cerrar bien todas las ventanas y persianas exteriores.</p>
+                  <p>Apagar todas las luces, electrodomésticos, <strong>A/C y la Calefacción</strong>. Cerrar bien todas las ventanas y persianas exteriores.</p>
                 </div>
                 <div class="checkout-item">
                   <strong>Orden y vajilla</strong>
-                  <p>Dejar el refrigerador y la alacena sin alimentos, así como la cocina recogida y los platos/utensilios limpios o en ciclo de lavavajillas. No dejar artículos personales en los baños. Desalojar todas las basuras del apartamento.</p>
+                  <p>Dejar el refrigerador y la alacena sin alimentos, así como la cocina recogida y los platos/utensilios limpios o en ciclo de lavavajillas. No dejar artículos personales en los baños. Desalojar todas las basuras del piso.</p>
                 </div>
                 <div class="checkout-item">
-                  <strong>Entrega de llaves y aviso</strong>
-                  <p>Dejar los juegos de llaves sobre la mesa del comedor y cerrar la puerta principal con cerradura según las indicaciones pactadas.</p>
-                  <p class="checkout-alert">Avisándonos por mensaje una vez hayas salido.</p>
+                  <strong>Entrega de llaves</strong>
+                  <p>Dejar los juegos de llaves sobre la mesa del comedor y asegurarte de que la puerta principal quede bien cerrada.</p>
+                  <p class="checkout-alert">Avísanos por mensaje una vez hayas salido.</p>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fila 5: Recuadro 07 (ancho completo y plegable) -->
+      <section class="postit postit-07 collapsible-card" data-collapsible aria-labelledby="title-07">
+        <div class="postit-head collapsible" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-07">
+          <div class="postit-head-left">
+            <span class="postit-num">07</span>
+            <span class="postit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
+            <h2 class="postit-title" id="title-07">El Barrio y otras Recomendaciones</h2>
+          </div>
+          <span class="toggle-indicator">
+            <span class="toggle-label">Abrir</span>
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="collapsible-panel" id="panel-07">
+          <div class="collapsible-inner">
+            <div class="postit-body">
+              <p class="lead-copy">Chamberí es un barrio residencial, seguro y muy caminable, lleno de plazas tranquilas, comercios tradicionales y vida local auténtica.</p>
+
+              <div class="section-block">
+                <h3 class="sub-heading">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Recomendaciones prácticas</span>
+                </h3>
+                <ul class="clean-list">
+                  <li><strong>Reservas:</strong> Te recomendamos hacer reservación antes de ir a algún lugar, ya que muchos locales y restaurantes de la zona son pequeños y se llenan pronto.</li>
+                  <li><strong>Horarios de comida en España:</strong> Los horarios habituales suelen ser más tardíos que en otros países: el desayuno suele tomarse entre las <strong>8:30 y las 11:00 h</strong>, la comida principal entre las <strong>14:00 y las 15:30 h</strong>, la merienda alrededor de las <strong>17:30–19:00 h</strong> y la cena normalmente a partir de las <strong>20:30 o 21:00 h</strong> (con muchos restaurantes abiertos hasta las 23:00 h o más).</li>
+                </ul>
+              </div>
+
+              <div class="section-block">
+                <h3 class="sub-heading">
+                  <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  <span>Supermercados y servicios cercanos a pie</span>
+                </h3>
+                <ul class="clean-list">
+                  <li><strong>Carrefour Express:</strong> Cea Bermúdez, 53.</li>
+                  <li><strong>Mercadona:</strong> Vallehermoso, 38.</li>
+                  <li><strong>BM Supermercados:</strong> Donoso Cortés, 80.</li>
+                  <li><strong>Lavandería:</strong> Wet-Eco Lavado en Donoso Cortés, 31.</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -937,8 +1043,8 @@
 
     <!-- Cierre inferior -->
     <footer class="doc-footer">
-      <p>¡Te deseamos una estancia inolvidable en Madrid!</p>
-      <p>No dudes en contactarnos ante cualquier duda que pueda surgir; estamos aquí para hacer tu estancia en Madrid lo más cómoda posible.</p>
+      <p>No dudes en contactarnos ante cualquier duda que tengas.</p>
+      <p><strong>¡Te deseamos una increíble estancia en Madrid!</strong></p>
       <p class="doc-signoff">Atentamente</p>
     </footer>
   </main>
@@ -950,7 +1056,9 @@
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
+      // Muestra un aviso temporal en pantalla
       function showToast(msg) {
+        if (!toastEl) return;
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
@@ -959,6 +1067,7 @@
         }, 2200);
       }
 
+      // Alterna el estado abierto o plegado de cada tarjeta
       function setCardState(card, open) {
         card.classList.toggle('is-open', open);
         const head = card.querySelector('.postit-head.collapsible');
@@ -969,12 +1078,13 @@
 
       const collapsibleCards = Array.from(document.querySelectorAll('[data-collapsible]'));
       const toggleAllBtn = document.getElementById('toggleAllBtn');
-      const toggleAllLabel = toggleAllBtn.querySelector('span');
-      const toggleAllIcon = toggleAllBtn.querySelector('svg');
+      const toggleAllLabel = toggleAllBtn ? toggleAllBtn.querySelector('span') : null;
+      const toggleAllIcon = toggleAllBtn ? toggleAllBtn.querySelector('svg') : null;
 
       function syncToggleAllButton() {
+        if (!toggleAllLabel || !toggleAllIcon) return;
         const allOpen = collapsibleCards.length > 0 && collapsibleCards.every(c => c.classList.contains('is-open'));
-        toggleAllLabel.textContent = allOpen ? 'Plegar 02–06' : 'Abrir 02–06';
+        toggleAllLabel.textContent = allOpen ? 'Plegar 01–07' : 'Abrir 01–07';
         toggleAllIcon.style.transform = allOpen ? 'rotate(180deg)' : 'rotate(0deg)';
       }
 
@@ -997,15 +1107,20 @@
         });
       });
 
-      toggleAllBtn.addEventListener('click', () => {
-        const anyClosed = collapsibleCards.some(c => !c.classList.contains('is-open'));
-        collapsibleCards.forEach(card => setCardState(card, anyClosed));
-        syncToggleAllButton();
-      });
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const anyClosed = collapsibleCards.some(c => !c.classList.contains('is-open'));
+          collapsibleCards.forEach(card => setCardState(card, anyClosed));
+          syncToggleAllButton();
+        });
+      }
 
+      // Copia texto al portapapeles con respaldo execCommand
       function copyText(text, successMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
         } else {
           fallbackCopy(text, successMsg);
         }
@@ -1014,6 +1129,7 @@
       function fallbackCopy(text, successMsg) {
         const ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
@@ -1027,13 +1143,19 @@
         document.body.removeChild(ta);
       }
 
-      document.getElementById('copyAddressBtn').addEventListener('click', () => {
-        copyText('Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.', 'Dirección copiada');
-      });
+      const copyAddressBtn = document.getElementById('copyAddressBtn');
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', () => {
+          copyText('Calle de Donoso Cortés, 37, Piso 6º-A, 28015 Chamberí, Madrid.', 'Dirección copiada');
+        });
+      }
 
-      document.getElementById('copyWifiBtn').addEventListener('click', () => {
-        copyText('MadridChamberi2026!', 'Contraseña Wi-Fi copiada');
-      });
+      const copyWifiBtn = document.getElementById('copyWifiBtn');
+      if (copyWifiBtn) {
+        copyWifiBtn.addEventListener('click', () => {
+          copyText('Rn9SQkzN56dh', 'Contraseña Wi-Fi copiada');
+        });
+      }
     })();
   </script>
 </body>
